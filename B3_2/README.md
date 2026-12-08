@@ -111,7 +111,7 @@ OpenRouter 무료 모델로 API 연동 변경
 
 ### 3. PR 초안 생성
 
-`python3 B3_2/main.py pr --safe-mode` 실행 결과입니다. PR 제목과 `Why`, `What`, `How to Test`의 불릿을 확인합니다. 예시의 테스트 방법은 AI가 실제 명령을 확인하지 못해 검토가 필요한 상태입니다.
+`python3 B3_2/main.py pr --safe-mode` 실행 결과입니다. PR 제목과 `Why`, `What`, `How to Test`의 불릿을 확인합니다. 
 
 ![PR 제목과 본문을 생성한 iTerm 화면](docs/screenshots/pr.png)
 
