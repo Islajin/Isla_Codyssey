@@ -93,6 +93,65 @@ OpenRouter 무료 모델로 API 연동 변경
 
 제목은 줄바꿈을 제거하고 커밋 72자, PR 80자로 제한합니다. PR 본문의 `Why`, `What`, `How to Test`는 프로그램에서 구성하며 각 섹션에 최소 한 개의 불릿을 넣습니다. AI가 항목을 비우면 `확인 후 보완 필요`를 표시하므로 적용 전에 반드시 수정하세요.
 
+## iTerm 실행 캡처
+
+2026-12-08 `Isla_Codyssey` 루트에서 `demo_b3_2.py`에 `print("hello B3_2")`를 추가해 실행한 화면입니다. 실제 OpenRouter API로 생성한 결과이며, 키 값은 화면과 저장소에 포함하지 않았습니다. 창 제목에 표시되는 개인 컴퓨터 정보만 캡처 범위에서 제외했습니다. 발표 때는 아래 이미지를 열어 실행 순서대로 보여줄 수 있습니다.
+
+### 1. Git 변경 확인
+
+`git status --short`와 `git diff -- demo_b3_2.py`로 AI에 전달할 변경을 먼저 확인합니다.
+
+![Git status와 diff를 확인한 iTerm 화면](docs/screenshots/git-diff.png)
+
+### 2. 커밋 메시지 생성
+
+`python3 B3_2/main.py commit --safe-mode` 실행 결과입니다. 변경 요약, 제목, 본문, API 요청 1회가 보입니다.
+
+![커밋 메시지를 생성한 iTerm 화면](docs/screenshots/commit.png)
+
+### 3. PR 초안 생성
+
+`python3 B3_2/main.py pr --safe-mode` 실행 결과입니다. PR 제목과 `Why`, `What`, `How to Test`의 불릿을 확인합니다. 예시의 테스트 방법은 AI가 실제 명령을 확인하지 못해 검토가 필요한 상태입니다.
+
+![PR 제목과 본문을 생성한 iTerm 화면](docs/screenshots/pr.png)
+
+<details>
+<summary>도움말·오류·옵션·테스트 캡처 모두 보기</summary>
+
+### 4. 실행 환경과 도움말
+
+`python3 --version`과 `python3 B3_2/main.py --help`로 실행 조건과 명령 옵션을 확인했습니다.
+
+![Python 버전과 CLI 도움말을 확인한 iTerm 화면](docs/screenshots/help.png)
+
+### 5. API 키가 없을 때
+
+`OPENROUTER_API_KEY`를 해제한 뒤 실행하니 설정 안내와 API 요청 0회가 출력됐습니다.
+
+![API 키 누락 오류를 확인한 iTerm 화면](docs/screenshots/missing-key.png)
+
+### 6. Git 변경 사항이 없을 때
+
+시연 파일을 잠시 보관해 변경이 없는 상태로 실행한 뒤 원래 상태로 복원했습니다. 안내 문구와 API 요청 0회를 확인했습니다.
+
+![변경 사항이 없을 때의 iTerm 화면](docs/screenshots/no-changes.png)
+
+### 7. 생성 파라미터 변경
+
+같은 한 줄짜리 diff에서 `--temperature 0.8`과 `--max-tokens 350`을 각각 지정해 실행했습니다. 두 옵션 모두 CLI에서 적용됐고 서로 다른 문구가 나왔습니다. 기본 `openrouter/free`가 실행마다 다른 모델을 고를 수 있어, 캡처만으로 특정 파라미터의 효과를 단정할 수는 없습니다.
+
+![temperature 옵션을 변경한 iTerm 화면](docs/screenshots/temperature.png)
+
+![max-tokens 옵션을 변경한 iTerm 화면](docs/screenshots/max-tokens.png)
+
+### 8. 자동 테스트
+
+임시 Git 저장소와 로컬 HTTP 서버를 사용하는 자동 테스트 12개가 통과했습니다.
+
+![자동 테스트 12개가 통과한 iTerm 화면](docs/screenshots/tests.png)
+
+</details>
+
 ## 프롬프트 설계와 품질 비교
 
 `build_prompt()`는 Git 상태·diff·선택적인 변경 이유와 요구사항을 함께 보냅니다. `baseline`은 필요한 JSON 필드만 요청합니다. 기본값인 `optimized`는 커밋/PR별 길이와 항목, 관찰된 사실만 적는 요약, 확인되지 않은 테스트 명령을 추측하지 않는 규칙, diff 안의 지시문을 따르지 않는 규칙을 추가합니다.
